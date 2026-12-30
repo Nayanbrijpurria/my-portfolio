@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nayan Brijpuria</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,200..900&family=Newsreader:opsz,wght@6..72,300..500&display=swap" rel="stylesheet">
+    <style>
+        :root{--ink:#071013;--bone:#e9e4da;--copper:#d08a5b;--teal:#73aaa6;color-scheme:dark}
+        *{margin:0;box-sizing:border-box}html{scroll-behavior:smooth}
+        body{background:var(--ink);color:var(--bone);font:300 1.2rem/1.6 Newsreader,Georgia,serif;overflow-x:hidden}
+        #gl,#fallback{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .8s}
+        #fallback{display:none;inset:18vh 8vw auto auto;width:45vmin;height:45vmin;background:radial-gradient(circle at 30% 25%,#e9e4da,#8b5a3e 25%,#132c30 65%,#071013);animation:melt 11s ease-in-out infinite alternate}
+        .nogl #fallback{display:block}.nogl #gl{display:none}
+        @keyframes melt{0%{border-radius:62% 38% 45% 55%}100%{border-radius:35% 65% 70% 30%;transform:rotate(50deg)}}
+        body:not([data-p=home]) #gl{opacity:.35}
+        a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:2px solid var(--copper);outline-offset:4px}
+        nav{position:fixed;z-index:3;top:0;left:0;right:0;display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;justify-content:flex-end;padding:1rem 4vw;background:linear-gradient(var(--ink),#0710130d);font-size:1rem}
+        nav a{text-decoration:none}nav a[aria-current]{color:var(--copper);text-decoration:underline}
+        main{position:relative;z-index:1}section.page{display:none;padding:7rem 6vw 5rem;min-height:100vh}
+        section.page.on{display:block;animation:pour 1s cubic-bezier(.7,0,.2,1)}
+        @keyframes pour{from{clip-path:ellipse(20% 0 at 80% 0)}to{clip-path:ellipse(160% 160% at 80% 0)}}
+        h1,h2,h3,.big{font-family:Anybody,Impact,sans-serif;line-height:.9;text-wrap:balance}
+        h1{font-size:clamp(3.4rem,13vw,12rem);text-transform:uppercase;font-weight:850;text-shadow:0 4px 40px var(--ink)}
+        h1 span{display:block;font-stretch:60%}h1 span+span{font-stretch:135%;font-weight:250;margin-left:8vw;font-size:.72em}
+        .hero{min-height:calc(100vh - 13rem);min-height:calc(100svh - 13rem);display:flex;flex-direction:column;justify-content:flex-end}
+        .tag{font-size:clamp(1.5rem,3vw,2.4rem);margin-top:1.5rem;font-style:italic;text-shadow:0 2px 16px var(--ink)}
+        .way{display:block;text-decoration:none;position:relative;padding:12vh 0;min-height:60vh}
+        .way .big{display:block;font-size:clamp(2.6rem,9vw,8rem);transition:font-stretch .6s,letter-spacing .6s,color .4s}
+        .way i{font:200 clamp(7rem,22vw,20rem)/.8 Anybody;font-style:normal;color:transparent;-webkit-text-stroke:1px var(--teal);opacity:.5}
+        .w1 .big{font-stretch:55%;text-transform:uppercase;font-weight:900;translate:calc(var(--s,0)*-12vw)}.w1:hover .big,.w1:focus .big{font-stretch:150%;color:var(--copper)}
+        .w2{text-align:right}.w2 .big{font-weight:200;font-stretch:120%}.w2 b{display:inline-block;font-weight:inherit;transition:translate .6s,rotate .6s}
+        .w2:hover b,.w2:focus b{translate:0 calc(var(--y)*1px);rotate:calc(var(--y)*.3deg);color:var(--teal)}
+        .w3{margin-left:14vw}.w3 .big{font-weight:700}.w3 b{display:inline-block;transform-origin:bottom;transition:transform .5s,color .5s}
+        .w3:hover b,.w3:focus b{transform:scaleY(var(--h));color:var(--copper)}
+        h2{font-size:clamp(3rem,10vw,9rem);margin-bottom:6vh}h3{font-size:clamp(1.8rem,4vw,3.4rem);margin-bottom:.8rem}
+        p{max-width:38em}.block{margin:14vh 0}.right{margin-left:auto;width:min(100%,38rem)}
+        .stack{list-style:none;padding:0;font:700 clamp(2rem,7vw,6rem)/1.05 Anybody,sans-serif}
+        .soft .stack li{translate:calc((var(--s,0) - .3)*var(--d)*14vw);font-stretch:70%}.soft .stack li:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--bone)}
+        .flow{list-style:none;padding:0}.flow li{font:300 clamp(1.8rem,5vw,4rem)/1.2 Anybody;margin-left:calc(var(--i)*8vw);animation:think 5s infinite;animation-delay:calc(var(--i)*1s)}
+        @keyframes think{8%{color:var(--teal);font-weight:800}25%{color:var(--bone);font-weight:300}}
+        .cols{display:flex;gap:3vw;height:60vh;align-items:flex-end}.cols span{writing-mode:vertical-rl;rotate:180deg;font:800 clamp(1.8rem,5vw,4.5rem)/1 Anybody;border-right:2px solid var(--copper);height:var(--h);animation:grow 1.4s cubic-bezier(.2,.8,.2,1) both}
+        @keyframes grow{from{height:0}}
+        .year{font:200 clamp(8rem,32vw,28rem)/.8 Anybody;font-stretch:50%;color:var(--copper)}
+        .count{font:900 clamp(4rem,17vw,15rem)/1 Anybody;font-stretch:65%;font-variant-numeric:tabular-nums}
+        @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.w1 .big,.soft .stack li{translate:none!important}}
+        @media(max-width:700px){.w3,.flow li{margin-left:0}nav{justify-content:flex-start}section.page{padding-top:8.5rem}}
+        .links{display:flex;gap:1.5rem;margin-top:.5rem;color:var(--copper)}.icon{width:.8em;height:.8em;fill:currentColor;margin-right:.35em}li.do{margin-bottom:1rem}ul.work{padding-left:1.1em;max-width:38em}
+    </style></head><body data-p="home">
+<canvas id="gl" aria-hidden="true"></canvas><div id="fallback" aria-hidden="true"></div>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#software">Software</a><a href="#ai">AI</a><a href="#data">Data</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a data-link="resume">Resume</a></nav>
+<main>
+    <section class="page" id="home">
+        <div class="hero"><h1><span>Nayan</span><span>Brijpuria</span></h1><p class="tag">Someone who wants to build.</p></div>
+        <a class="way w1" href="#software"><i>1</i><span class="big">Software &amp; web</span><p>Kotlin services, web interfaces and databases.</p></a>
+        <a class="way w2" href="#ai"><i>2</i><span class="big" data-split>AI engineering</span><p style="margin-left:auto">Retrieval, embeddings and language models.</p></a>
+        <a class="way w3" href="#data"><i>3</i><span class="big" data-split>Data analysis</span><p>Python, SQL and visualisation.</p></a>
+    </section>
+    <section class="page soft" id="software"><h2>Software &amp; web development</h2>
+        <ul class="stack"><li style="--d:1">Kotlin · Ktor</li><li style="--d:-1">JavaScript</li><li style="--d:1">HTML · CSS</li><li style="--d:-1">Databases</li></ul>
+        <div class="block"><h3>VetConnect</h3><p>A veterinary platform that connects pet owners with verified vets, with appointment booking and a medical record for each pet.</p><p class="links"><a href="https://github.com/Nayanbrijpurria/vet-connect" target="_blank" rel="noopener">Code on GitHub</a><a href="https://vet-connect-frontend-nine.vercel.app/" target="_blank" rel="noopener">Live demo</a></p></div>
+        <div class="block right"><h3>HIYO</h3><p>A concept for random video networking between students.</p></div>
+        <div class="block"><h3>DonorNet</h3><p>A web app that connects voluntary blood donors with people who need them.</p><p class="links"><a href="https://github.com/Nayanbrijpurria/DonorNet" target="_blank" rel="noopener">Code on GitHub</a><a href="https://donor-net-xi.vercel.app" target="_blank" rel="noopener">Live demo</a></p></div>
+        <p><a href="https://github.com/Nayanbrijpurria?tab=repositories" target="_blank" rel="noopener">All my repositories</a></p></section>
+    <section class="page" id="ai"><h2>AI engineering</h2><p>Python, FastAPI, LLMs and retrieval-augmented generation (RAG), with BGE-M3 embeddings.</p>
+        <ol class="flow block" aria-label="How retrieval-augmented generation works"><li style="--i:0">Question</li><li style="--i:1">Embedding</li><li style="--i:2">Vector search</li><li style="--i:3">Context</li><li style="--i:4">LLM answer</li></ol>
+        <div class="block"><h3>Hybrid search RAG</h3><p>A portfolio project combining semantic and keyword search, built with Kotlin, Ktor, FastAPI, BGE-M3, PostgreSQL and pgvector.</p><p class="links"><a href="https://github.com/Nayanbrijpurria/Cuzor---RAG" target="_blank" rel="noopener">Code on GitHub</a><a href="https://cuzor-rag-teal.vercel.app" target="_blank" rel="noopener">Live demo</a></p></div>
+        <div class="block right"><h3>Customer support RAG</h3><p>Semantic search over historical support tickets to find past conversations and resolutions, built in Python.</p><p class="links"><a href="https://github.com/Nayanbrijpurria/Customer-Support-RAG" target="_blank" rel="noopener">Code on GitHub</a><a href="https://customer-support-rag-azure.vercel.app" target="_blank" rel="noopener">Live demo</a></p></div>
+        <div class="block"><h3>Offline veterinary chatbot</h3><p>A Python chatbot giving veterinary advice with a locally hosted LLM.</p><p class="links"><a href="https://github.com/Nayanbrijpurria/AI-Based-Veterinary-Chatbot-Offline-LLM-Integration-" target="_blank" rel="noopener">Code on GitHub</a><a href="https://ai-based-veterinary-chatbot-offline.vercel.app" target="_blank" rel="noopener">Live demo</a></p></div>
+        <div class="right"><h3>CuzorLabs</h3><p>RAG search over more than 10,000 support tickets. <a href="#experience">Read about the work</a></p></div></section>
+    <section class="page" id="data"><h2>Data analysis</h2>
+        <div class="cols"><span style="--h:95%">Python</span><span style="--h:70%">Pandas</span><span style="--h:62%">NumPy</span><span style="--h:48%">SQL</span><span style="--h:100%">Visualisation</span></div>
+        <div class="block right"><h3>Customer review sentiment analysis</h3><p>Classifies reviews as positive or negative using spaCy preprocessing, TF-IDF and logistic regression.</p><p class="links"><a href="https://github.com/Nayanbrijpurria/NLP-Sentiment-Analysis-Project-" target="_blank" rel="noopener">Code on GitHub</a></p></div></section>
+    <section class="page" id="education"><h2>Education</h2><div class="year">2026</div><div class="block right"><h3>LNCT Bhopal</h3><p>B.Tech in Computer Science and Engineering (AI &amp; ML), class of 2026.</p></div></section>
+    <section class="page" id="experience"><h2>Work experience</h2><h3>Artificial Intelligence Engineer</h3><p>Internship at CuzorLabs, July to October 2026. On-site in Bengaluru, Karnataka, India.</p>
+        <div class="block"><div class="count" data-count="10000">10,000+</div><p>support tickets, containing chats between users and the support team.</p></div>
+        <ul class="work right"><li class="do">Developed an end-to-end hybrid search engine with retrieval-augmented generation (RAG), as a web application that uses historical support tickets to retrieve relevant past conversations and resolutions.</li>
+            <li class="do">Preprocessed and structured real support data (customer queries, conversations, issue categories and resolutions) for retrieval and knowledge-base creation.</li>
+            <li class="do">Explored semantic search, embeddings, vector databases and LLM integration to make AI-generated support responses more accurate and relevant.</li>
+            <li class="do">Worked with the team to identify and prototype practical AI features for customer-support workflows.</li></ul>
+        <div class="block"><h3>Technologies</h3><p>Kotlin, Python, Ktor, FastAPI, RAG, LLMs, NLP, BGE-M3 embeddings, pgvector and vector databases.</p></div></section>
+    <section class="page" id="contact"><h2>Let’s build something</h2>
+        <h3><a data-link="email">Email</a></h3><h3><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.7 3.9.3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0z"/></svg><a data-link="github">GitHub</a></h3><h3><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 0h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1zm1.400 6v7.600h2.400V6zm1.200-3.800a1.400 1.400 0 1 0 0 2.800 1.400 1.400 0 0 0 0-2.800zM6.400 6v7.600h2.400V9.800c0-2 2.400-2.200 2.400 0v3.800h2.400V9c0-3.500-3.700-3.400-4.800-1.700V6z"/></svg><a data-link="linkedin">LinkedIn</a></h3><h3><a data-link="resume">Download resume</a></h3></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+    // Fill these in. Put resume.pdf beside this file and set resume:"resume.pdf".
+    const LINKS={email:"",github:"https://github.com/Nayanbrijpurria",linkedin:"https://www.linkedin.com/in/nayan-brijpuria-27495a248/",resume:""};
+    document.querySelectorAll("[data-link]").forEach(a=>{const k=a.dataset.link,v=LINKS[k];if(!v){a.textContent+=" (not added yet)";a.style.opacity=.5;return}if(k=="github"||k=="linkedin"){a.target="_blank";a.rel="noopener"}a.href=k=="email"?"mailto:"+v:v;if(k=="resume")a.download=""});
+    document.querySelectorAll("[data-split]").forEach(e=>{e.setAttribute("aria-label",e.textContent);e.innerHTML=e.textContent.split(" ").map(w=>"<span style='white-space:nowrap' aria-hidden='true'>"+[...w].map((c,i)=>`<b style="--y:${Math.round(Math.sin(i*2.1)*22)};--h:${1+(i*7%5)/9}">${c}</b>`).join("")+"</span>").join(" ")});
+    const still=matchMedia("(prefers-reduced-motion:reduce)").matches,order=["home","software","ai","data","education","experience","contact"];
+    let page=0,draw=()=>{};
+    function route(){const id=order.includes(location.hash.slice(1))?location.hash.slice(1):"home";page=order.indexOf(id);document.body.dataset.p=id;
+        document.querySelectorAll(".page").forEach(s=>s.classList.toggle("on",s.id==id));
+        document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")=="#"+id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+        scrollTo({top:0,behavior:"instant"});
+        if(id=="experience"&&!still){const e=document.querySelector("[data-count]"),t=performance.now();(function f(n){const p=Math.max(0,Math.min(1,(n-t)/1600));e.textContent=Math.round(1e4*(1-(1-p)**3)).toLocaleString("en-US")+(p==1?"+":"");p<1&&requestAnimationFrame(f)})(t)}scroll_();draw()}
+    function scroll_(){document.body.style.setProperty("--s",Math.min(1.5,scrollY/innerHeight));if(still)draw()}
+    addEventListener("hashchange",route);addEventListener("scroll",scroll_,{passive:true});
+    try{
+        const R=new THREE.WebGLRenderer({canvas:gl,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,1.6));
+        const S=new THREE.Scene,C=new THREE.PerspectiveCamera(40,1,.1,50);C.position.z=7;
+        const U={t:{value:0},m:{value:0}};
+        const mat=new THREE.ShaderMaterial({uniforms:U,side:THREE.DoubleSide,vertexShader:`
+uniform float t,m;varying vec3 n,p;varying float d;
+vec3 shape(int k,float u,float v){float a=u*6.28318,b=v*6.28318;
+if(k==0){float r=1.+.45*cos(3.*a);vec3 c=vec3(r*cos(2.*a),r*sin(2.*a),.6*sin(3.*a));return c+.3*(cos(b)*vec3(cos(2.*a),sin(2.*a),0)+vec3(0,0,sin(b)));}
+if(k==1){b=v*3.14159;return 1.35*vec3(sin(b)*cos(a),cos(b),sin(b)*sin(a));}
+float q=a*2.+t*.2,x=.62*cos(b),y=.12*sin(b),r=1.25+x*cos(q)-y*sin(q);return vec3(r*cos(a),r*sin(a),x*sin(q)+y*cos(q));}
+vec3 f(vec2 w){float k=mod(m,3.);int i=int(k);vec3 s=mix(shape(i,w.x,w.y),shape(int(mod(float(i+1),3.)),w.x,w.y),smoothstep(.2,.8,fract(k)));
+float h=sin(s.x*2.3+t*.8)*sin(s.y*2.7-t*.6)*sin(s.z*2.1+t*.7);return s*(1.+.24*h);}
+void main(){vec2 w=vec2(uv.x,clamp(uv.y,.003,.997));vec3 s=f(w);n=normalize(normalMatrix*cross(f(w+vec2(.002,0))-s,f(w+vec2(0,.002))-s));d=length(s);
+vec4 q=modelViewMatrix*vec4(s,1);p=q.xyz;gl_Position=projectionMatrix*q;}`,
+            fragmentShader:`varying vec3 n,p;varying float d;
+void main(){vec3 V=normalize(-p),N=normalize(n);if(dot(N,V)<0.)N=-N;vec3 r=reflect(-V,N);
+vec3 c=vec3(.012,.03,.036);
+c+=vec3(.85,.47,.27)*pow(max(dot(r,normalize(vec3(-.8,.5,.4))),0.),5.);
+c+=vec3(.25,.55,.55)*pow(max(dot(r,normalize(vec3(.9,-.2,.2))),0.),4.);
+c+=vec3(1.,.96,.88)*smoothstep(.86,.99,dot(r,normalize(vec3(.2,.85,.5))));
+c+=vec3(.35,.45,.45)*pow(1.-max(dot(N,V),0.),3.);
+gl_FragColor=vec4(c*smoothstep(.2,1.5,d),1);}`});
+        const G=new THREE.Group;S.add(G);G.add(new THREE.Mesh(new THREE.PlaneGeometry(1,1,260,120),mat));
+        const N=70,P=new Float32Array(N*3),L=new Float32Array(N*N*3),pg=new THREE.BufferGeometry,lg=new THREE.BufferGeometry;
+        pg.setAttribute("position",new THREE.BufferAttribute(P,3));lg.setAttribute("position",new THREE.BufferAttribute(L,3));
+        G.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0xe9e4da,size:.035})),new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x73aaa6,transparent:true,opacity:.28})));
+        let mx=0,my=0,x=0,T=2;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+        draw=()=>{const wide=innerWidth>800;U.t.value=T;U.m.value=still?page%3:T*.13+page;
+            for(let i=0;i<N;i++){const a=i*2.4+T*.08*(1+i%3*.4),y=1-2*(i+.5)/N,r=2.3+.3*Math.sin(T*.5+i),h=Math.sqrt(1-y*y);P.set([Math.cos(a)*h*r,y*r,Math.sin(a)*h*r],i*3)}
+            let n=0;for(let i=0;i<N;i++)for(let j=i+1;j<N&&n<L.length/3-2;j++){const a=i*3,b=j*3;if(Math.hypot(P[a]-P[b],P[a+1]-P[b+1],P[a+2]-P[b+2])<1.05){L.set(P.subarray(a,a+3),n*3);L.set(P.subarray(b,b+3),n*3+3);n+=2}}
+            lg.setDrawRange(0,n);pg.attributes.position.needsUpdate=lg.attributes.position.needsUpdate=true;
+            x+=((wide?(page%2?-1.4:1.5):0)-x)*(still?1:.04);G.position.set(x,wide?.3:.9,0);G.scale.setScalar(wide?1:.65);
+            G.rotation.set(.35+Math.sin(T*.17)*.3,Math.sin(T*.11)*.7,T*.04);
+            C.position.x+=(mx*1.6-C.position.x)*.05;C.position.y+=(-my*1.2-C.position.y)*.05;C.lookAt(0,0,0);R.render(S,C)};
+        const size=()=>{R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();draw()};addEventListener("resize",size);size();
+        if(!still){let last=0;(function loop(n){if(!document.hidden){T+=Math.min(.05,(n-last)/1000);last=n;draw()}requestAnimationFrame(loop)})(0)}
+    }catch(e){document.body.classList.add("nogl")}
+    route();
+</script></body></html>
